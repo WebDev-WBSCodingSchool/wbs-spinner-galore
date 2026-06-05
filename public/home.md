@@ -10,33 +10,38 @@ Welcome, students! You are given a React App structured as follows:
 ├── package.json
 ├── README.md
 ├── src
-│   ├── App.jsx
+│   ├── App.tsx
 │   ├── components
 │   ├── data
 │   ├── index.css
 │   ├── layouts
-│   ├── main.jsx
+│   ├── main.tsx
 │   └── pages
-└── vite.config.js
+└── vite.config.ts
 ```
 
-React Router is already installed and configured in Data Mode in `App.jsx`:
+React Router is already installed and configured in Data Mode in `App.tsx`:
 
-```jsx
-import { createBrowserRouter, createRoutesFromElements, Route, RouterProvider } from 'react-router';
+```tsx
+import {
+	createBrowserRouter,
+	createRoutesFromElements,
+	Route,
+	RouterProvider
+} from 'react-router';
 import { MainLayout } from './layouts';
 import { Home, NotFound } from './pages';
 
 const App = () => {
-  const router = createBrowserRouter(
-    createRoutesFromElements(
-      <Route element={<MainLayout />}>
-        <Route index element={<Home />} />
-        <Route path='*' element={<NotFound />} />
-      </Route>
-    )
-  );
-  return <RouterProvider router={router} />;
+	const router = createBrowserRouter(
+		createRoutesFromElements(
+			<Route element={<MainLayout />}>
+				<Route index element={<Home />} />
+				<Route path='*' element={<NotFound />} />
+			</Route>
+		)
+	);
+	return <RouterProvider router={router} />;
 };
 
 export default App;
@@ -53,11 +58,11 @@ In `src/pages`, create the following components:
 - `Posts` – Renders a list of 100 posts from JSONPlaceholder.
 - `Post` – Renders a single post from JSONPlaceholder.
 
-Export all your pages from `src/pages/index.js` and configure the routes in `App.jsx`.
+Export all your pages from `src/pages/index.ts` and configure the routes in `App.tsx`.
 
 ### 2. Create Loaders
 
-In `src/data/index.js`, create data loaders for each of your pages and attach them to the corresponding route.
+In `src/data/index.ts`, create data loaders for each of your pages and attach them to the corresponding route.
 
 ### 3. Configure Routes
 
@@ -73,6 +78,5 @@ On each page:
 - Retrieve data using the loader.
 - Wrap your content with React's `Suspense`.
 - Create a reusable component that:
-
   - Uses the `use` hook to consume the data.
   - Is placed in `src/components` and properly exported.
